@@ -10,8 +10,14 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@primeuix/themes": "^3.1.1",
     "nuxt": "^4.6.4",
+    "primeicons": "^8.1.0",
+    "primevue": "^5.0.6",
     "vue": "^3.5.45",
     "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@primevue/nuxt-module": "^5.0.6"
   }
 }
