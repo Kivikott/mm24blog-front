@@ -1,15 +1,35 @@
+<script setup>
+import { NConfigProvider, NMenu } from 'naive-ui';
+import { NuxtLink } from '#components';
+
+const route = useRoute();
+
+function link(label, to) {
+  return {
+    key: to,
+    label: () => h(NuxtLink, { to }, { default: () => label }),
+  };
+}
+
+const menuOptions = [
+  link('home', '/'),
+  link('cats', '/cats'),
+  {
+    label: 'kittens',
+    key: 'kittens',
+    children: [
+      link('all kittens', '/kittens'),
+      link('Nuustik', '/kittens/nuustik'),
+      link('any cat name', '/kittens/anycatnamehere'),
+    ],
+  },
+];
+</script>
+
 <template>
-  <div>
-    <nav>
-      <ul>
-        <li><NuxtLink to="/">home</NuxtLink></li>
-        <li><NuxtLink to="/cats">cats</NuxtLink></li>
-        <li><NuxtLink to="/kittens">kittens</NuxtLink></li>
-        <li><NuxtLink to="/kittens/nuustik">Nuustik</NuxtLink></li>
-        <li><NuxtLink to="/kittens/anycatnamehere">any cat name</NuxtLink></li>
-      </ul>
-    </nav>
+  <NConfigProvider>
+    <NMenu :value="route.path" mode="horizontal" :options="menuOptions" />
     <NuxtRouteAnnouncer />
     <NuxtPage />
-  </div>
+  </NConfigProvider>
 </template>
